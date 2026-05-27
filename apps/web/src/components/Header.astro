@@ -1,21 +1,54 @@
 ---
+import EcoThemeControl from "./EcoThemeControl.astro";
+
 const links = [
-  { to: "/", label: "Home" },
+	{ to: "/", label: "Start" },
+	{ to: "/vita", label: "Vita" },
+	{ to: "/blog", label: "Blog" },
+	{ to: "/buch", label: "Buch" },
+	{ to: "/kontakt", label: "Kontakt" },
 ];
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
-<div>
-  <div class="flex flex-row items-center justify-between px-4 py-2 md:px-6">
-    <nav class="flex gap-4 text-lg">
-      {links.map((link) => (
-        <a href={link.to} class="text-white hover:text-neutral-400 transition-colors">
-          {link.label}
-        </a>
-      ))}
-    </nav>
-    <div class="flex items-center gap-2" id="user-menu-container">
-    </div>
-  </div>
-  <hr class="border-neutral-800" />
-</div>
+<header
+	class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/75 backdrop-blur-md dark:border-neutral-800/80 dark:bg-neutral-950/75"
+>
+	<div
+		class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 sm:px-10 lg:px-16"
+	>
+		<a
+			href="/"
+			class="font-serif text-lg font-semibold tracking-tight text-neutral-900 dark:text-neutral-50"
+		>
+			Lisa Müller
+		</a>
 
+		<nav class="flex items-center gap-1">
+			{
+				links.map((link) => {
+					const isActive =
+						link.to === "/"
+							? pathname === "/"
+							: pathname === link.to || pathname.startsWith(`${link.to}/`);
+					return (
+						<a
+							href={link.to}
+							aria-current={isActive ? "page" : undefined}
+							class:list={[
+								"rounded-full px-3 py-1.5 text-sm font-medium transition-colors",
+								isActive
+									? "bg-neutral-100 text-neutral-900 dark:bg-neutral-800 dark:text-neutral-50"
+									: "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100",
+							]}
+						>
+							{link.label}
+						</a>
+					);
+				})
+			}
+			<div class="ml-3 hidden md:block"><EcoThemeControl /></div>
+		</nav>
+	</div>
+</header>

@@ -1,0 +1,161 @@
+---
+const year = new Date().getFullYear();
+
+const nav = [
+	{ href: "/", label: "Start" },
+	{ href: "/vita", label: "Vita" },
+	{ href: "/blog", label: "Blog" },
+	{ href: "/buch", label: "Buch" },
+	{ href: "/kontakt", label: "Kontakt" },
+];
+
+const social = [
+	{ href: "https://wurzelwerk.org", label: "Wurzelwerk e. V." },
+	{ href: "https://mastodon.social/@lisamueller", label: "Mastodon" },
+	{ href: "https://linkedin.com/in/lisamueller", label: "LinkedIn" },
+	{ href: "https://www.instagram.com/lisamueller", label: "Instagram" },
+];
+---
+
+<footer class="mt-32 border-t border-neutral-200 dark:border-neutral-800">
+	<div class="mx-auto max-w-7xl px-6 pt-16 pb-10 sm:px-10 lg:px-16">
+		<div class="grid gap-12 md:grid-cols-12 md:gap-10">
+			<div class="md:col-span-5">
+				<p
+					class="font-serif text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50"
+				>
+					Lisa Müller
+				</p>
+				<p
+					class="mt-3 max-w-sm text-sm leading-relaxed text-neutral-600 dark:text-neutral-400"
+				>
+					Schreibt über Nachhaltigkeit, Klimaethik und das Leben in einer
+					endlichen Welt. Lebt in Berlin, arbeitet mit Wurzelwerk e.&nbsp;V.
+					in der Uckermark.
+				</p>
+
+				<form
+					class="mt-8 flex max-w-md flex-col gap-2 sm:flex-row"
+					action="mailto:newsletter@lisamueller.de"
+					method="post"
+					enctype="text/plain"
+				>
+					<label class="sr-only" for="newsletter-email">E-Mail-Adresse</label>
+					<input
+						id="newsletter-email"
+						type="email"
+						name="email"
+						required
+						placeholder="Ihre E-Mail-Adresse"
+						class="min-w-0 flex-1 rounded-full border border-neutral-300 bg-white px-4 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-950 dark:text-neutral-100 dark:placeholder:text-neutral-500"
+					/>
+					<button
+						type="submit"
+						class="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
+					>
+						Newsletter
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14M13 5l7 7-7 7" />
+						</svg>
+					</button>
+				</form>
+				<p class="mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+					Vier bis sechs Briefe pro Jahr. Jederzeit kündbar. Keine
+					Werbung.
+				</p>
+			</div>
+
+			<div class="md:col-span-3 md:col-start-7">
+				<p
+					class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Navigation
+				</p>
+				<ul class="mt-4 space-y-2 text-sm">
+					{
+						nav.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="text-neutral-700 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-neutral-50"
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="md:col-span-3">
+				<p
+					class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Folgen
+				</p>
+				<ul class="mt-4 space-y-2 text-sm">
+					{
+						social.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-1.5 text-neutral-700 transition-colors hover:text-neutral-950 dark:text-neutral-300 dark:hover:text-neutral-50"
+								>
+									{item.label}
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										class="h-3 w-3 opacity-50"
+										aria-hidden="true"
+									>
+										<path d="M7 17L17 7M7 7h10v10" />
+									</svg>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</div>
+
+		<div
+			class="mt-16 flex flex-col items-start justify-between gap-3 border-t border-neutral-200 pt-8 text-xs text-neutral-500 sm:flex-row sm:items-center dark:border-neutral-800 dark:text-neutral-400"
+		>
+			<p>© {year} Lisa Müller · Alle Rechte vorbehalten</p>
+			<div class="flex flex-wrap gap-x-6 gap-y-2">
+				<a
+					href="/impressum"
+					class="hover:text-neutral-900 dark:hover:text-neutral-100"
+					>Impressum</a
+				>
+				<a
+					href="/datenschutz"
+					class="hover:text-neutral-900 dark:hover:text-neutral-100"
+					>Datenschutz</a
+				>
+				<a
+					href="/kontakt"
+					class="hover:text-neutral-900 dark:hover:text-neutral-100"
+					>Kontakt</a
+				>
+			</div>
+		</div>
+	</div>
+</footer>

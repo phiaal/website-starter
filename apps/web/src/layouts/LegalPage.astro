@@ -1,0 +1,54 @@
+---
+import Layout from "./Layout.astro";
+
+interface Props {
+	title: string;
+	kicker: string;
+	updated: string;
+	description?: string;
+}
+
+const { title, kicker, updated, description } = Astro.props;
+---
+
+<Layout title={`${title} — Lisa Müller`} description={description}>
+	<div class="mx-auto max-w-7xl px-6 pt-16 pb-12 sm:px-10 lg:px-16">
+		<article class="max-w-3xl">
+			<header
+				class="border-b border-neutral-200 pb-8 dark:border-neutral-800"
+			>
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					{kicker}
+				</p>
+				<h1
+					class="mt-4 font-serif text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl"
+				>
+					{title}
+				</h1>
+				<p class="mt-4 text-sm text-neutral-500 dark:text-neutral-400">
+					Stand: {updated}
+				</p>
+			</header>
+
+			<aside
+				class="mt-8 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-900/15 dark:text-amber-200"
+			>
+				<p class="font-medium">Platzhalter-Inhalt</p>
+				<p class="mt-1 opacity-90">
+					Dieser Text dient ausschließlich zu Design- und
+					Entwicklungszwecken. Vor Veröffentlichung muss er an die
+					tatsächlichen Verhältnisse angepasst und von einer
+					rechtskundigen Person geprüft werden.
+				</p>
+			</aside>
+
+			<div
+				class="prose mt-10 max-w-none font-serif text-[17px] leading-relaxed text-neutral-800 dark:text-neutral-200 [&_h2]:mt-12 [&_h2]:mb-3 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:mb-2 [&_h3]:font-serif [&_h3]:text-lg [&_h3]:font-semibold [&_p]:mb-5 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-6 [&_li]:mb-1 [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-neutral-950 dark:[&_a:hover]:text-neutral-50"
+			>
+				<slot />
+			</div>
+		</article>
+	</div>
+</Layout>

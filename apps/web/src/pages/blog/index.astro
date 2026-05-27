@@ -1,0 +1,50 @@
+---
+import BlogCard from "../../components/BlogCard.astro";
+import { posts } from "../../data/posts.ts";
+import Layout from "../../layouts/Layout.astro";
+---
+
+<Layout
+	title="Blog — Lisa Müller"
+	description="Essays, Reportagen und Werkstattnotizen zur Nachhaltigkeit von Lisa Müller."
+>
+	<section class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 pt-20 pb-12">
+		<div class="max-w-3xl">
+			<p
+				class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+			>
+				Journal
+			</p>
+			<h1
+				class="mt-4 font-serif text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl"
+			>
+				Notizen aus der Werkstatt.
+			</h1>
+			<p class="mt-6 text-lg text-neutral-600 dark:text-neutral-300">
+				Essays, Reportagen und Lesefunde rund um Nachhaltigkeit, Klimaethik
+				und das Leben in einer endlichen Welt — unregelmäßig, aber mit
+				Sorgfalt.
+			</p>
+		</div>
+	</section>
+
+	<section class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 pb-20">
+		<ul class="divide-y divide-neutral-200 dark:divide-neutral-800">
+			{
+				posts.map((post) => (
+					<li class="py-10 first:pt-0">
+						<BlogCard
+							href={`/blog/${post.slug}`}
+							title={post.title}
+							date={post.date}
+							readingTime={post.readingTime}
+							excerpt={post.excerpt}
+							tag={post.tag}
+							image={post.image}
+						/>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</Layout>

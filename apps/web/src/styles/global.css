@@ -1,8 +1,28 @@
 @import "tailwindcss";
 
-/* Add your theme customizations here. */
-/* See the TailwindCSS v4 docs for more info: https://tailwindcss.com/docs/v4-beta */
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", sans-serif;
+	--font-sans:
+		"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-serif:
+		"Source Serif 4", "Iowan Old Style", "Apple Garamond", Georgia, serif;
+}
+
+@layer base {
+	html {
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+		scroll-behavior: smooth;
+	}
+
+	::selection {
+		background-color: rgb(23 23 23);
+		color: rgb(245 245 245);
+	}
+
+	.dark ::selection {
+		background-color: rgb(245 245 245);
+		color: rgb(23 23 23);
+	}
 }

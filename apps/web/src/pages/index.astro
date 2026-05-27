@@ -1,28 +1,235 @@
 ---
+import BlogCard from "../components/BlogCard.astro";
+import BookCover from "../components/BookCover.astro";
+import { posts } from "../data/posts.ts";
 import Layout from "../layouts/Layout.astro";
 
-const TITLE_TEXT = `
- ██████╗ ███████╗████████╗████████╗███████╗██████╗
- ██╔══██╗██╔════╝╚══██╔══╝╚══██╔══╝██╔════╝██╔══██╗
- ██████╔╝█████╗     ██║      ██║   █████╗  ██████╔╝
- ██╔══██╗██╔══╝     ██║      ██║   ██╔══╝  ██╔══██╗
- ██████╔╝███████╗   ██║      ██║   ███████╗██║  ██║
- ╚═════╝ ╚══════╝   ╚═╝      ╚═╝   ╚══════╝╚═╝  ╚═╝
+const recentPosts = posts.slice(0, 2);
 
- ████████╗    ███████╗████████╗ █████╗  ██████╗██╗  ██╗
- ╚══██╔══╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝██║ ██╔╝
-    ██║       ███████╗   ██║   ███████║██║     █████╔╝
-    ██║       ╚════██║   ██║   ██╔══██║██║     ██╔═██╗
-    ██║       ███████║   ██║   ██║  ██║╚██████╗██║  ██╗
-    ╚═╝       ╚══════╝   ╚═╝   ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
- `;
+const heroImage =
+	"https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=1400&auto=format&fit=crop&q=80";
 ---
 
-<Layout title="website-starter">
-  <div class="container mx-auto max-w-3xl px-4 py-2">
-    <pre class="overflow-x-auto font-mono text-sm text-white">{TITLE_TEXT}</pre>
-    <div class="grid gap-6">
-    </div>
-  </div>
-</Layout>
+<Layout>
+	<section class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 pt-20 pb-20 md:pt-28 md:pb-28">
+		<div class="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+			<div>
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Autorin · Umweltwissenschaftlerin · Berlin
+				</p>
+				<h1
+					class="mt-6 font-serif text-5xl leading-[1.05] font-semibold tracking-tight md:text-6xl"
+				>
+					Eine endliche Welt braucht endliche Antworten.
+				</h1>
+				<p
+					class="mt-8 max-w-md text-lg leading-relaxed text-neutral-600 dark:text-neutral-300"
+				>
+					Ich schreibe über Nachhaltigkeit jenseits der großen Schlagworte —
+					über Felder, Familien, Entscheidungen, und über das, was uns
+					morgen trägt. Mein neues Sachbuch erscheint im Herbst.
+				</p>
+				<div class="mt-10 flex flex-wrap items-center gap-3">
+					<a
+						href="/buch"
+						class="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-medium text-neutral-50 transition-colors hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
+					>
+						Das neue Buch
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14M13 5l7 7-7 7" />
+						</svg>
+					</a>
+					<a
+						href="/vita"
+						class="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-900"
+					>
+						Mehr über mich
+					</a>
+				</div>
+			</div>
 
+			<div class="relative">
+				<div
+					class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900"
+				>
+					<img
+						src={heroImage}
+						alt="Reifes Weizenfeld bei warmem Sommerlicht"
+						loading="eager"
+						decoding="async"
+						class="aspect-[4/5] h-full w-full object-cover"
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-20">
+			<div class="grid gap-12 md:grid-cols-3">
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						01 · Forschung
+					</p>
+					<h3
+						class="mt-4 font-serif text-xl font-semibold tracking-tight"
+					>
+						Klimaethik & Postwachstum
+					</h3>
+					<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+						Promotion am PIK Potsdam, Lehraufträge in Berlin und Wien.
+					</p>
+				</div>
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						02 · Praxis
+					</p>
+					<h3
+						class="mt-4 font-serif text-xl font-semibold tracking-tight"
+					>
+						Mitgründerin Wurzelwerk e.V.
+					</h3>
+					<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+						Bildungsinitiative für regenerative Landwirtschaft in Brandenburg.
+					</p>
+				</div>
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						03 · Bühne
+					</p>
+					<h3
+						class="mt-4 font-serif text-xl font-semibold tracking-tight"
+					>
+						re:publica · TED Berlin
+					</h3>
+					<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+						Vorträge zu Suffizienz, Bodenschutz und Klimagerechtigkeit.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-20">
+			<div class="grid gap-12 md:grid-cols-[1fr_2fr] md:gap-16">
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						Aus dem Journal
+					</p>
+					<h2
+						class="mt-4 font-serif text-3xl font-semibold tracking-tight md:text-4xl"
+					>
+						Neueste Beiträge
+					</h2>
+					<a
+						href="/blog"
+						class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-neutral-900 dark:text-neutral-100"
+					>
+						Alle Beiträge ansehen
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14M13 5l7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+				<div class="grid gap-10">
+					{
+						recentPosts.map((post) => (
+							<BlogCard
+								href={`/blog/${post.slug}`}
+								title={post.title}
+								date={post.date}
+								readingTime={post.readingTime}
+								excerpt={post.excerpt}
+								tag={post.tag}
+								image={post.image}
+							/>
+						))
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-20">
+			<div class="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+				<div class="max-w-xs">
+					<BookCover
+						title="Was uns morgen trägt"
+						subtitle="Über das Leben in einer endlichen Welt"
+						author="Lisa Müller"
+					/>
+				</div>
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						Erscheint im Herbst
+					</p>
+					<h2
+						class="mt-4 font-serif text-3xl font-semibold tracking-tight md:text-4xl"
+					>
+						Was uns morgen trägt
+					</h2>
+					<p
+						class="mt-6 text-lg leading-relaxed text-neutral-600 dark:text-neutral-300"
+					>
+						Ein Sachbuch über die unsichtbaren Strukturen, die unser Leben
+						tragen — Böden, Wasser, soziales Vertrauen — und über die
+						Frage, was wir verlernt haben, wenn wir „Wachstum" sagen.
+					</p>
+					<a
+						href="/buch"
+						class="mt-8 inline-flex items-center gap-2 rounded-full border border-neutral-300 px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-900"
+					>
+						Zum Buch
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="h-4 w-4"
+							aria-hidden="true"
+						>
+							<path d="M5 12h14M13 5l7 7-7 7" />
+						</svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>

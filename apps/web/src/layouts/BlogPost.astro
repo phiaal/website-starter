@@ -1,0 +1,63 @@
+---
+import Layout from "./Layout.astro";
+
+interface Props {
+	title: string;
+	date: string;
+	readingTime: string;
+	tag: string;
+	description?: string;
+}
+
+const { title, date, readingTime, tag, description } = Astro.props;
+---
+
+<Layout title={`${title} — Lisa Müller`} description={description}>
+	<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 pt-16 pb-12">
+		<article class="max-w-3xl">
+			<a
+				href="/blog"
+				class="inline-flex items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-4 w-4"
+					aria-hidden="true"
+				>
+					<path d="M19 12H5M12 19l-7-7 7-7" />
+				</svg>
+				Alle Beiträge
+			</a>
+
+			<header class="mt-8 border-b border-neutral-200 pb-8 dark:border-neutral-800">
+				<div class="flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
+					<span
+						class="rounded-full border border-neutral-200 px-2 py-0.5 font-medium tracking-wide text-neutral-600 uppercase dark:border-neutral-800 dark:text-neutral-300"
+					>
+						{tag}
+					</span>
+					<time>{date}</time>
+					<span aria-hidden="true">·</span>
+					<span>{readingTime}</span>
+				</div>
+				<h1
+					class="mt-4 font-serif text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl"
+				>
+					{title}
+				</h1>
+			</header>
+
+			<div
+				class="prose prose-neutral mt-10 max-w-none font-serif text-lg leading-relaxed text-neutral-800 dark:text-neutral-200 [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_p]:mb-6 [&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:border-neutral-300 [&_blockquote]:pl-6 [&_blockquote]:text-neutral-600 [&_blockquote]:italic dark:[&_blockquote]:border-neutral-700 dark:[&_blockquote]:text-neutral-400"
+			>
+				<slot />
+			</div>
+		</article>
+	</div>
+</Layout>

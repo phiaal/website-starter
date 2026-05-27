@@ -1,0 +1,215 @@
+---
+import BookCover from "../components/BookCover.astro";
+import Layout from "../layouts/Layout.astro";
+
+const atmosphereImage =
+	"https://images.unsplash.com/photo-1426170042593-200f250dfdaf?w=1400&auto=format&fit=crop&q=80";
+
+const facts = [
+	{ label: "Genre", value: "Sachbuch" },
+	{ label: "Umfang", value: "288 Seiten" },
+	{ label: "Verlag", value: "oekom Verlag" },
+	{ label: "Erscheint", value: "Oktober 2026" },
+	{ label: "ISBN", value: "978-3-987-26345-1" },
+];
+
+const retailers = [
+	{ name: "Buchhandlung vor Ort", href: "#" },
+	{ name: "oekom Verlag", href: "#" },
+	{ name: "Thalia", href: "#" },
+	{ name: "Genialokal", href: "#" },
+];
+
+const press = [
+	{
+		quote:
+			"Müller verbindet Klimaforschung mit der Frage, wie wir leben wollen — präzise, unsentimental und überraschend hoffnungsvoll.",
+		source: "Vorabdruck, Die Zeit",
+	},
+	{
+		quote:
+			"Ein Buch, das die großen Zahlen zurückübersetzt in das, was wir vor uns sehen können: Felder, Wasser, Nachbarn.",
+		source: "Deutschlandfunk Kultur",
+	},
+];
+---
+
+<Layout
+	title="Was uns morgen trägt — Lisa Müller"
+	description="Das neue Sachbuch von Lisa Müller über das Leben in einer endlichen Welt. Erscheint im Oktober 2026 bei oekom."
+>
+	<section class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 pt-20 pb-16">
+		<div class="grid items-start gap-12 md:grid-cols-[5fr_7fr] md:gap-16">
+			<div class="mx-auto w-full max-w-xs md:sticky md:top-28">
+				<BookCover
+					title="Was uns morgen trägt"
+					subtitle="Über das Leben in einer endlichen Welt"
+					author="Lisa Müller"
+				/>
+			</div>
+
+			<div>
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Das neue Sachbuch
+				</p>
+				<h1
+					class="mt-4 font-serif text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl"
+				>
+					Was uns morgen trägt
+				</h1>
+				<p
+					class="mt-8 font-serif text-xl leading-relaxed text-neutral-700 italic dark:text-neutral-300"
+				>
+					„Wir sprechen vom Klima, als wäre es ein Wetterphänomen. Dabei
+					ist es die Adresse, an der wir wohnen."
+				</p>
+
+				<div
+					class="mt-8 space-y-5 text-lg leading-relaxed text-neutral-700 dark:text-neutral-300"
+				>
+					<p>
+						Lisa Müller schreibt über die unsichtbaren Strukturen, die
+						unseren Wohlstand tragen — fruchtbare Böden, intakte
+						Wasserkreisläufe, soziales Vertrauen — und über die Frage,
+						was wir verlernt haben, wenn wir „Wachstum" sagen. Ein
+						Sachbuch, das die großen Zahlen nicht vereinfacht, aber sie
+						zurückübersetzt in das, was wir vor uns sehen können.
+					</p>
+					<p>
+						In sieben Kapiteln führt das Buch von einem Hof in der
+						Uckermark über die Konferenzräume von Paris bis in die
+						Küchen, in denen jeden Tag stille Entscheidungen fallen. Es
+						geht um Suffizienz, Generationengerechtigkeit, und um das
+						Recht, in einer endlichen Welt langsam zu sein.
+					</p>
+				</div>
+
+				<dl
+					class="mt-10 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-neutral-200 py-6 sm:grid-cols-3 dark:border-neutral-800"
+				>
+					{
+						facts.map((fact) => (
+							<div>
+								<dt class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
+									{fact.label}
+								</dt>
+								<dd class="mt-1 font-medium text-neutral-900 dark:text-neutral-100">
+									{fact.value}
+								</dd>
+							</div>
+						))
+					}
+				</dl>
+
+				<div class="mt-10">
+					<p
+						class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						Vorbestellen bei
+					</p>
+					<div class="mt-4 flex flex-wrap gap-2">
+						{
+							retailers.map((r, i) => (
+								<a
+									href={r.href}
+									class:list={[
+										"inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors",
+										i === 0
+											? "bg-neutral-900 text-neutral-50 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300"
+											: "border border-neutral-300 text-neutral-900 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-100 dark:hover:bg-neutral-900",
+									]}
+								>
+									{r.name}
+								</a>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-12">
+			<div class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900">
+				<img
+					src={atmosphereImage}
+					alt="Diffuses Licht in einem ruhigen Wald"
+					loading="lazy"
+					decoding="async"
+					class="aspect-[21/9] h-full w-full object-cover"
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section>
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-20">
+			<div class="max-w-3xl">
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Leseprobe
+				</p>
+				<h2
+					class="mt-4 font-serif text-3xl font-semibold tracking-tight md:text-4xl"
+				>
+					Erstes Kapitel: Adresse Erde
+				</h2>
+				<div
+					class="mt-10 space-y-6 font-serif text-lg leading-relaxed text-neutral-800 dark:text-neutral-200"
+				>
+					<p>
+						Stell dir vor, du erbst ein Haus. Niemand hat es dir
+						beschrieben, niemand hat dir den Schlüssel erklärt, und doch
+						stehst du eines Morgens drin und merkst: Es ist deins. Du
+						kannst die Wände streichen oder verfallen lassen. Du kannst
+						die Heizung höher drehen oder die Fenster putzen. Du kannst
+						es deinen Kindern übergeben oder es so verlassen, dass sie
+						es nicht mehr bewohnen wollen.
+					</p>
+					<p>
+						Das ist, ungefähr, unsere Lage. Die Erde ist keine Metapher;
+						sie ist eine Adresse. Wir haben sie geerbt, ohne zu wissen,
+						was sie ist, und in den letzten dreihundert Jahren — einem
+						Wimpernschlag, evolutionär — haben wir uns überraschend
+						unhöflich darin verhalten.
+					</p>
+					<p>
+						Dieses Buch ist nicht der Versuch, dich zu beschämen. Scham
+						hat noch nie ein Haus renoviert. Es ist der Versuch, gemeinsam
+						zu fragen, was wir eigentlich tun, wenn wir hier wohnen — und
+						was es bedeuten würde, wieder ein Bewohner zu werden statt
+						ein Verwalter.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-20">
+			<p
+				class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+			>
+				Vorabstimmen
+			</p>
+			<div class="mt-10 grid gap-8 md:grid-cols-2">
+				{
+					press.map((p) => (
+						<figure class="rounded-2xl border border-neutral-200 p-8 dark:border-neutral-800">
+							<blockquote class="font-serif text-xl leading-snug text-neutral-800 italic dark:text-neutral-200">
+								„{p.quote}"
+							</blockquote>
+							<figcaption class="mt-6 text-xs tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
+								— {p.source}
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+		</div>
+	</section>
+</Layout>

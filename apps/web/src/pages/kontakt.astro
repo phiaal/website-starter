@@ -1,0 +1,202 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const subjects = [
+	{
+		key: "lesung",
+		label: "Lesung / Vortrag anfragen",
+		body: "Hallo Lisa,\n\nich würde Sie gern für eine Lesung oder einen Vortrag einladen.\n\nVeranstaltung: \nDatum: \nOrt: \nVoraussichtliches Publikum: \n\nViele Grüße\n",
+	},
+	{
+		key: "presse",
+		label: "Presse / Interview",
+		body: "Hallo Lisa,\n\nich bin Redakteur:in bei … und würde gern ein Interview mit Ihnen führen.\n\nGeplantes Medium: \nThema: \nZeitfenster: \n\nViele Grüße\n",
+	},
+	{
+		key: "kooperation",
+		label: "Wurzelwerk e. V. / Kooperation",
+		body: "Hallo Lisa,\n\nwir würden gern mit Wurzelwerk e. V. zusammenarbeiten.\n\nOrganisation: \nVorhaben: \n\nViele Grüße\n",
+	},
+	{
+		key: "sonstiges",
+		label: "Etwas anderes",
+		body: "Hallo Lisa,\n\n",
+	},
+];
+
+const email = "post@lisamueller.de";
+---
+
+<Layout
+	title="Kontakt — Lisa Müller"
+	description="Schreiben Sie Lisa Müller — für Lesungen, Presse, Kooperationen oder einfach so."
+>
+	<section class="mx-auto max-w-7xl px-6 pt-20 pb-12 sm:px-10 lg:px-16">
+		<div class="grid items-start gap-12 md:grid-cols-[5fr_7fr] md:gap-20">
+			<div>
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Kontakt
+				</p>
+				<h1
+					class="mt-4 font-serif text-4xl leading-[1.05] font-semibold tracking-tight md:text-6xl"
+				>
+					Sagen Sie&nbsp;Hallo.
+				</h1>
+				<p
+					class="mt-8 font-serif text-lg leading-relaxed text-neutral-700 dark:text-neutral-300"
+				>
+					Lesungen, Interviews, Kooperationen — oder einfach ein leiser
+					Hinweis auf einen Hof, ein Buch, eine Idee, die ich kennen sollte.
+					Ich antworte selbst, meistens innerhalb von ein paar Tagen.
+				</p>
+				<dl class="mt-10 space-y-6 text-sm">
+					<div>
+						<dt
+							class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+						>
+							E-Mail
+						</dt>
+						<dd class="mt-1">
+							<a
+								href={`mailto:${email}`}
+								class="font-medium text-neutral-900 underline-offset-4 hover:underline dark:text-neutral-100"
+								>{email}</a
+							>
+						</dd>
+					</div>
+					<div>
+						<dt
+							class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+						>
+							Postanschrift
+						</dt>
+						<dd
+							class="mt-1 leading-relaxed text-neutral-700 dark:text-neutral-300"
+						>
+							Lisa Müller<br />
+							c/o oekom Verlag<br />
+							Waltherstraße 29<br />
+							80337 München
+						</dd>
+					</div>
+					<div>
+						<dt
+							class="font-mono text-[10px] tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+						>
+							Presse
+						</dt>
+						<dd
+							class="mt-1 leading-relaxed text-neutral-700 dark:text-neutral-300"
+						>
+							Pressestelle: Maja Köhler · <a
+								href="mailto:presse@oekom.de"
+								class="underline-offset-4 hover:underline"
+								>presse@oekom.de</a
+							>
+						</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div
+				class="rounded-2xl border border-neutral-200 bg-neutral-50/50 p-8 md:p-10 dark:border-neutral-800 dark:bg-neutral-900/40"
+			>
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Schnellkontakt
+				</p>
+				<h2
+					class="mt-3 font-serif text-2xl font-semibold tracking-tight md:text-3xl"
+				>
+					Wählen Sie ein Anliegen
+				</h2>
+				<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+					Öffnet Ihr Mailprogramm mit vorbereitetem Text — Sie ergänzen
+					nur die Details.
+				</p>
+				<ul class="mt-8 space-y-3">
+					{
+						subjects.map((s) => {
+							const mailto = `mailto:${email}?subject=${encodeURIComponent(s.label)}&body=${encodeURIComponent(s.body)}`;
+							return (
+								<li>
+									<a
+										href={mailto}
+										class="group flex items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4 transition-all hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-neutral-700 dark:hover:bg-neutral-900"
+									>
+										<span class="font-medium">{s.label}</span>
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.8"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											class="h-4 w-4 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-900 dark:text-neutral-500 dark:group-hover:text-neutral-100"
+											aria-hidden="true"
+										>
+											<path d="M5 12h14M13 5l7 7-7 7" />
+										</svg>
+									</a>
+								</li>
+							);
+						})
+					}
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-16">
+			<div class="grid gap-12 md:grid-cols-3">
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						Lesungen
+					</p>
+					<h3 class="mt-4 font-serif text-xl font-semibold tracking-tight">
+						Termine 2026
+					</h3>
+					<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+						Aktuelle Lesetermine veröffentliche ich kurz vor Erscheinen
+						des Buchs. Anfragen ab sofort möglich.
+					</p>
+				</div>
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						Rechte & Übersetzungen
+					</p>
+					<h3 class="mt-4 font-serif text-xl font-semibold tracking-tight">
+						oekom Verlag
+					</h3>
+					<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+						Rechtevergabe und Übersetzungen werden ausschließlich über
+						die Rechteabteilung des Verlags abgewickelt.
+					</p>
+				</div>
+				<div>
+					<p
+						class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400"
+					>
+						Wurzelwerk e. V.
+					</p>
+					<h3 class="mt-4 font-serif text-xl font-semibold tracking-tight">
+						info@wurzelwerk.org
+					</h3>
+					<p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+						Bildungsanfragen, Schulkooperationen, Spenden — bitte an die
+						Geschäftsstelle des Vereins richten.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>

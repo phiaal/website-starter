@@ -1,0 +1,171 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const portraitImage =
+	"https://images.unsplash.com/photo-1515150144380-bca9f1650ed9?w=900&auto=format&fit=crop&q=80";
+
+const milestones = [
+	{
+		year: "Heute",
+		title: "Berlin",
+		body: 'Lebt als freie Autorin und Beraterin in Berlin-Neukölln. Arbeitet am Sachbuch „Was uns morgen trägt", das im Herbst erscheint.',
+	},
+	{
+		year: "2023",
+		title: "Wurzelwerk e. V.",
+		body: "Mitgründung der gemeinnützigen Bildungsinitiative für regenerative Landwirtschaft. Höfe in der Uckermark, Bildungsformate für Schulen.",
+	},
+	{
+		year: "2021",
+		title: "Erstes Buch",
+		body: '„Boden gut machen" erscheint bei oekom. Übersetzungen ins Französische und Niederländische folgen.',
+	},
+	{
+		year: "2019",
+		title: "Promotion",
+		body: "Doktorat am PIK Potsdam mit einer Arbeit über Klimaethik und Generationengerechtigkeit.",
+	},
+	{
+		year: "2014",
+		title: "UNFCCC Bonn",
+		body: "Wissenschaftliche Mitarbeit bei den Vorbereitungen zur Pariser Klimakonferenz.",
+	},
+	{
+		year: "2009",
+		title: "Studium",
+		body: "Umweltwissenschaften und Philosophie in Lüneburg und Lund. Abschluss mit einer Arbeit über Suffizienz.",
+	},
+	{
+		year: "1987",
+		title: "Geboren",
+		body: "Aufgewachsen auf einem kleinen Hof bei Münster. Erste Bekanntschaft mit Bohnen, Bienen und langen Sommern.",
+	},
+];
+
+const press = [
+	{
+		quote:
+			"Lisa Müller schreibt über Nachhaltigkeit so klar, dass man sich fragt, warum man es nicht längst selbst so gesehen hat.",
+		source: "Die Zeit",
+	},
+	{
+		quote:
+			"Eine Stimme, die nicht moralisiert, sondern erklärt — und dabei trotzdem nicht beruhigt.",
+		source: "Süddeutsche Zeitung",
+	},
+	{
+		quote:
+			"Selten ist Wissenschaftsjournalismus so warm und so unerbittlich zugleich.",
+		source: "Deutschlandfunk Kultur",
+	},
+];
+---
+
+<Layout
+	title="Vita — Lisa Müller"
+	description="Lebensstationen, Werk und Pressestimmen zu Lisa Müller."
+>
+	<section class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 pt-20 pb-12">
+		<div class="grid items-start gap-12 md:grid-cols-[5fr_7fr] md:gap-16">
+			<div
+				class="overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900"
+			>
+				<img
+					src={portraitImage}
+					alt="Hände gießen einen kleinen grünen Setzling"
+					loading="eager"
+					decoding="async"
+					class="aspect-[4/5] h-full w-full object-cover"
+				/>
+			</div>
+			<div>
+				<p
+					class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+				>
+					Vita
+				</p>
+				<h1
+					class="mt-4 font-serif text-4xl leading-[1.1] font-semibold tracking-tight md:text-5xl"
+				>
+					Geboren 1987 auf einem Hof bei Münster. Lebt heute in Berlin.
+				</h1>
+				<p
+					class="mt-8 font-serif text-lg leading-relaxed text-neutral-700 dark:text-neutral-300"
+				>
+					Lisa Müller ist Umweltwissenschaftlerin, Autorin und Mitgründerin der
+					Bildungsinitiative <em class="italic">Wurzelwerk e. V.</em> Ihre Arbeit
+					verbindet Klimaforschung mit den Fragen, die zwischen den
+					Zahlen liegen: Wie lebt man gut in einer endlichen Welt? Wer
+					trägt die Kosten unserer Verspätung? Was lernen Kinder, wenn sie
+					einen Boden umgraben dürfen?
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-16">
+		<div class="max-w-3xl">
+			<h2
+				class="font-serif text-2xl font-semibold tracking-tight md:text-3xl"
+			>
+				Stationen
+			</h2>
+			<ol
+				class="mt-10 space-y-10 border-l border-neutral-200 pl-8 dark:border-neutral-800"
+			>
+				{
+					milestones.map((m) => (
+						<li class="relative">
+							<span
+								class="absolute -left-[37px] mt-2 h-2 w-2 rounded-full bg-neutral-900 ring-4 ring-white dark:bg-neutral-100 dark:ring-neutral-950"
+								aria-hidden="true"
+							/>
+							<p class="font-mono text-xs tracking-widest text-neutral-500 uppercase dark:text-neutral-400">
+								{m.year}
+							</p>
+							<h3 class="mt-1 font-serif text-xl font-semibold tracking-tight">
+								{m.title}
+							</h3>
+							<p class="mt-2 text-neutral-600 dark:text-neutral-400">
+								{m.body}
+							</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="border-t border-neutral-200 dark:border-neutral-800">
+		<div class="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16 py-20">
+			<p
+				class="font-mono text-xs tracking-[0.3em] text-neutral-500 uppercase dark:text-neutral-400"
+			>
+				Pressestimmen
+			</p>
+			<div class="mt-10 grid gap-8 md:grid-cols-3">
+				{
+					press.map((p) => (
+						<figure class="rounded-2xl border border-neutral-200 p-8 dark:border-neutral-800">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 24 24"
+								fill="currentColor"
+								class="h-6 w-6 text-neutral-300 dark:text-neutral-700"
+								aria-hidden="true"
+							>
+								<path d="M6 17h3l2-4V7H5v6h3l-2 4zm8 0h3l2-4V7h-6v6h3l-2 4z" />
+							</svg>
+							<blockquote class="mt-4 font-serif text-lg leading-snug text-neutral-800 italic dark:text-neutral-200">
+								„{p.quote}"
+							</blockquote>
+							<figcaption class="mt-4 text-xs tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
+								— {p.source}
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+		</div>
+	</section>
+</Layout>

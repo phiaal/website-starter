@@ -1,0 +1,55 @@
+---
+import { posts } from "../../data/posts.ts";
+import BlogPost from "../../layouts/BlogPost.astro";
+
+const post = posts.find((p) => p.slug === "das-recht-auf-langsamkeit");
+if (!post) throw new Error("Post not found");
+---
+
+<BlogPost
+	title={post.title}
+	date={post.date}
+	readingTime={post.readingTime}
+	tag={post.tag}
+	description={post.excerpt}
+>
+	<p>
+		Wir behandeln Geschwindigkeit, als sei sie ein Naturgesetz. Schneller
+		liefern, schneller antworten, schneller wachsen, schneller heilen. Aber
+		Geschwindigkeit ist keine Eigenschaft der Welt. Sie ist eine
+		Vereinbarung — und wie alle Vereinbarungen kann man sie aufkündigen.
+	</p>
+
+	<h2>Die Geschwindigkeit hat einen CO₂-Preis</h2>
+	<p>
+		Jede der großen Klimazahlen lässt sich auch als Geschwindigkeitszahl
+		lesen. Ein Inlandsflug spart vier Stunden — und kostet das
+		Achtundzwanzigfache des CO₂-Aufwands derselben Strecke per Bahn. Eine
+		Same-Day-Lieferung erfordert ein Logistiknetz, das nur funktioniert,
+		wenn LKWs im Schnitt halbleer fahren. Schnelle Mode existiert nur, weil
+		jemand schneller näht, als die Erde Baumwolle nachliefern kann.
+	</p>
+
+	<blockquote>
+		Wenn etwas billig schnell ist, hat fast immer jemand anders die
+		Langsamkeit übernommen — meistens eine Generation, ein Boden, ein
+		Wasserkörper, die sich nicht wehren können.
+	</blockquote>
+
+	<h2>Langsamkeit ist nicht Faulheit</h2>
+	<p>
+		Ich werde oft missverstanden, wenn ich vom Recht auf Langsamkeit
+		spreche. Es geht nicht darum, weniger zu tun. Es geht darum,
+		Geschwindigkeit zu wählen, statt sie zu ertragen. Eine Bahnreise
+		statt eines Flugs. Eine reparierte Hose statt einer neuen. Ein Brief
+		statt einer Sprachnachricht. Diese Wahlen sind nicht romantisch. Sie
+		sind politisch.
+	</p>
+
+	<h2>Drei Sätze zum Mitnehmen</h2>
+	<p>
+		Frage bei jeder „Eilig"-Markierung: für wen eigentlich? — Verlangsamen
+		ist ein Privileg; teile es, statt es zu verstecken. — Was schnell ist,
+		stirbt schnell; was bleibt, bleibt langsam.
+	</p>
+</BlogPost>

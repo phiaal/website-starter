@@ -1,0 +1,37 @@
+---
+interface Props {
+	title: string;
+	subtitle?: string;
+	author: string;
+}
+
+const { title, subtitle, author } = Astro.props;
+---
+
+<div class="relative aspect-[2/3] w-full">
+	<div
+		class="absolute inset-0 -rotate-1 rounded-sm bg-neutral-200/60 dark:bg-neutral-800/40"
+		aria-hidden="true"
+	>
+	</div>
+	<div
+		class="relative flex h-full w-full flex-col justify-between rounded-sm bg-neutral-900 p-8 text-neutral-50 shadow-xl shadow-neutral-900/15 ring-1 ring-neutral-900/10 dark:bg-neutral-100 dark:text-neutral-900 dark:shadow-black/40 dark:ring-white/10"
+	>
+		<div class="flex items-center justify-between text-[10px] tracking-[0.3em] uppercase opacity-70">
+			<span>Roman</span>
+			<span>{new Date().getFullYear()}</span>
+		</div>
+		<div>
+			<h2 class="font-serif text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
+				{title}
+			</h2>
+			{subtitle && (
+				<p class="mt-2 font-serif text-base opacity-80 italic">{subtitle}</p>
+			)}
+		</div>
+		<div class="flex items-end justify-between">
+			<div class="h-px w-12 bg-current opacity-40" aria-hidden="true"></div>
+			<p class="font-serif text-sm tracking-wide">{author}</p>
+		</div>
+	</div>
+</div>

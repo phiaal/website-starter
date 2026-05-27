@@ -1,0 +1,201 @@
+---
+import { ECO_DARK_THRESHOLD, getEcoShare } from "../lib/eco.ts";
+
+const eco = await getEcoShare();
+
+function getColorClass(share: number): string {
+	if (share < 25) return "text-stone-500 dark:text-stone-400";
+	if (share < 50) return "text-amber-600 dark:text-amber-500";
+	if (share < 75) return "text-lime-600 dark:text-lime-500";
+	return "text-emerald-600 dark:text-emerald-400";
+}
+
+const colorClass = eco ? getColorClass(eco.share) : "";
+const autoHint = eco
+	? eco.share < ECO_DARK_THRESHOLD
+		? `Auto-Theme: unter ${ECO_DARK_THRESHOLD}% → Dark Mode`
+		: `Auto-Theme: ab ${ECO_DARK_THRESHOLD}% → Light Mode`
+	: "";
+const ecoTooltip = eco
+	? `Aktueller Ökostromanteil Deutschland: ${eco.share}%\nDatenquelle: ${eco.source}\n${autoHint}\nKlick öffnet die Live-Übersicht.`
+	: "";
+---
+
+<div
+	class="inline-flex items-stretch overflow-hidden rounded-full border border-neutral-200 text-xs font-medium text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+>
+	{
+		eco && (
+			<a
+				href="https://www.energy-charts.info/charts/power/chart.htm?c=DE"
+				target="_blank"
+				rel="noopener noreferrer"
+				title={ecoTooltip}
+				aria-label={ecoTooltip}
+				class="group inline-flex items-center gap-1.5 px-2.5 py-1 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
+			>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class:list={["h-3.5 w-3.5 transition-colors", colorClass]}
+					aria-hidden="true"
+				>
+					<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+					<path d="M2 21c0-3 1.85-5.36 5.08-6" />
+				</svg>
+				<span class="hidden sm:inline">{eco.share}% Ökostrom</span>
+				<span class="sm:hidden">{eco.share}%</span>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="h-3 w-3 opacity-40 transition-opacity group-hover:opacity-90"
+					aria-hidden="true"
+				>
+					<path d="M7 17L17 7M7 7h10v10" />
+				</svg>
+			</a>
+			<div
+				class="w-px self-stretch bg-neutral-200 dark:bg-neutral-800"
+				aria-hidden="true"
+			/>
+		)
+	}
+	<button
+		type="button"
+		id="theme-toggle"
+		aria-label="Theme umschalten"
+		title="Theme umschalten"
+		class="inline-flex cursor-pointer items-center gap-1.5 px-2.5 py-1 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
+	>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			class="theme-icon theme-icon-auto h-3.5 w-3.5"
+			aria-hidden="true"
+		>
+			<circle cx="12" cy="12" r="10" />
+			<path
+				d="M12 2 a10 10 0 0 1 0 20 z"
+				fill="currentColor"
+				stroke="none"
+			/>
+		</svg>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			class="theme-icon theme-icon-light h-3.5 w-3.5"
+			aria-hidden="true"
+		>
+			<circle cx="12" cy="12" r="4" />
+			<path
+				d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+			/>
+		</svg>
+		<svg
+			xmlns="http://www.w3.org/2000/svg"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="1.8"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			class="theme-icon theme-icon-dark h-3.5 w-3.5"
+			aria-hidden="true"
+		>
+			<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+		</svg>
+		<span class="theme-label theme-label-auto">Eco</span>
+		<span class="theme-label theme-label-light">Hell</span>
+		<span class="theme-label theme-label-dark">Dunkel</span>
+	</button>
+</div>
+
+<style is:global>
+	.theme-icon,
+	.theme-label {
+		display: none;
+	}
+	html[data-theme="auto"] .theme-icon-auto,
+	html[data-theme="auto"] .theme-label-auto {
+		display: inline-block;
+	}
+	html[data-theme="light"] .theme-icon-light,
+	html[data-theme="light"] .theme-label-light {
+		display: inline-block;
+	}
+	html[data-theme="dark"] .theme-icon-dark,
+	html[data-theme="dark"] .theme-label-dark {
+		display: inline-block;
+	}
+</style>
+
+<script>
+	const btn = document.getElementById("theme-toggle");
+	const order = ["auto", "light", "dark"] as const;
+	type Theme = (typeof order)[number];
+
+	function describe(theme: Theme, effective: "light" | "dark"): string {
+		if (theme === "light")
+			return "Theme: Hell — manuell festgelegt.\nKlick: zu Dunkel wechseln.";
+		if (theme === "dark")
+			return "Theme: Dunkel — manuell festgelegt.\nKlick: zu Eco-Modus wechseln.";
+		const root = document.documentElement;
+		const shareStr = root.dataset.ecoShare;
+		const share = shareStr ? Number.parseInt(shareStr, 10) : null;
+		const threshold = Number.parseInt(root.dataset.ecoThreshold ?? "50", 10);
+		const shareInfo =
+			share != null
+				? `Aktuell ${share}% Ökostrom in DE → ${effective === "dark" ? "Dunkel" : "Hell"}.`
+				: "Ökostrom-Daten gerade nicht verfügbar.";
+		return `Eco-Modus: Theme folgt dem Anteil erneuerbarer Energie im deutschen Stromnetz. Unter ${threshold}% → Dark Mode, sonst Light Mode.\n${shareInfo}\nKlick: zu Hell wechseln.`;
+	}
+
+	function computeEffective(theme: Theme): "light" | "dark" {
+		if (theme !== "auto") return theme;
+		const root = document.documentElement;
+		const shareStr = root.dataset.ecoShare;
+		const share = shareStr ? Number.parseInt(shareStr, 10) : null;
+		const threshold = Number.parseInt(root.dataset.ecoThreshold ?? "50", 10);
+		return share != null && share < threshold ? "dark" : "light";
+	}
+
+	function apply(theme: Theme): void {
+		const root = document.documentElement;
+		const effective = computeEffective(theme);
+		root.dataset.theme = theme;
+		root.classList.toggle("dark", effective === "dark");
+		const description = describe(theme, effective);
+		btn?.setAttribute("aria-label", description);
+		btn?.setAttribute("title", description);
+	}
+
+	const initial = (document.documentElement.dataset.theme as Theme) ?? "auto";
+	apply(initial);
+
+	btn?.addEventListener("click", () => {
+		const current = (document.documentElement.dataset.theme as Theme) ?? "auto";
+		const next = order[(order.indexOf(current) + 1) % order.length];
+		localStorage.setItem("theme", next);
+		apply(next);
+	});
+</script>

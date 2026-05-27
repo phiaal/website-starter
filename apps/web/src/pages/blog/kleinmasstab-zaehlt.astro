@@ -1,0 +1,60 @@
+---
+import { posts } from "../../data/posts.ts";
+import BlogPost from "../../layouts/BlogPost.astro";
+
+const post = posts.find((p) => p.slug === "kleinmasstab-zaehlt");
+if (!post) throw new Error("Post not found");
+---
+
+<BlogPost
+	title={post.title}
+	date={post.date}
+	readingTime={post.readingTime}
+	tag={post.tag}
+	description={post.excerpt}
+>
+	<p>
+		Wir reden über die Klimakrise gerne in Megatonnen. In Milliarden. In
+		Grad. Das ist nicht falsch — die Größenordnung der Krise muss man
+		benennen können. Aber wenn wir uns ehrlich machen, ändert sich Welt
+		nicht in Megatonnen. Sie ändert sich in Entscheidungen, die ein Mensch
+		am Dienstagmorgen in einer Küche trifft.
+	</p>
+
+	<h2>Der unsichtbare Hebel</h2>
+	<p>
+		Eine Studie der Universität Lund hat 2017 gezeigt: Die vier wirksamsten
+		individuellen Klimaentscheidungen sind nicht „Glühbirnen tauschen" oder
+		„Plastiktüten meiden". Sie sind: weniger fliegen, autofrei leben,
+		pflanzlich essen, ein Kind weniger bekommen. Vier Entscheidungen — alle
+		strukturell, alle einsam, alle politisch.
+	</p>
+	<blockquote>
+		Das Kleine ist nicht die Alternative zum Großen. Es ist die einzige
+		Form, in der das Große sich überhaupt vollzieht.
+	</blockquote>
+
+	<h2>Warum die kleinen Hebel zählen</h2>
+	<p>
+		Ich höre oft den Einwand: „Mein Beitrag ist doch lächerlich gering."
+		Stimmt. Mathematisch betrachtet ist die CO₂-Bilanz einer einzelnen
+		Person irrelevant. Aber wir leben nicht in einer mathematischen Welt.
+		Wir leben in einer sozialen. Und in einer sozialen Welt sind
+		Entscheidungen ansteckend. Wer im Büro vegetarisch isst, ändert
+		langsam, was im Büro normal ist. Wer auf den Flug verzichtet, gibt
+		einem Kollegen die Erlaubnis, dasselbe zu tun.
+	</p>
+
+	<h2>Drei Übungen für den Alltag</h2>
+	<p>
+		Mach eine Sache, die du normal selbstverständlich machst, eine Woche
+		lang nicht. Schau, was passiert. — Schreibe einen Brief an deinen
+		Stromanbieter. Wirklich einen. Mit Stift. — Lade Nachbarn ein, von
+		denen du weißt, dass sie anders denken als du.
+	</p>
+	<p>
+		Nichts davon rettet die Welt. Aber es übt einen Muskel, den wir alle
+		verlernt haben: das Gefühl, dass das, was wir tun, einen Unterschied
+		macht. Ohne dieses Gefühl wird kein Großes je beginnen.
+	</p>
+</BlogPost>

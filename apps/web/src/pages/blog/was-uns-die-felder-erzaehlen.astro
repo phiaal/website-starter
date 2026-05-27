@@ -1,0 +1,65 @@
+---
+import { posts } from "../../data/posts.ts";
+import BlogPost from "../../layouts/BlogPost.astro";
+
+const post = posts.find((p) => p.slug === "was-uns-die-felder-erzaehlen");
+if (!post) throw new Error("Post not found");
+---
+
+<BlogPost
+	title={post.title}
+	date={post.date}
+	readingTime={post.readingTime}
+	tag={post.tag}
+	description={post.excerpt}
+>
+	<p>
+		Es ist halb sieben morgens, der Tau liegt noch in den Senken, und Karl
+		steckt seine bloße Hand in die Erde, als würde er den Puls eines Tieres
+		fühlen. „Riech mal", sagt er und hält mir eine Faust voll Boden hin.
+		Sie riecht nach Wald nach Regen, nach etwas Lebendigem. Vor zehn Jahren,
+		sagt Karl, hätte dieselbe Faust nach nichts gerochen.
+	</p>
+
+	<h2>Ein Hof, der den Pflug abgeschafft hat</h2>
+	<p>
+		Karl Vorbach bewirtschaftet 180 Hektar in der Uckermark. Seit 2014
+		arbeitet er ohne Pflug — Direktsaat, dauerhafte Bodenbedeckung,
+		Zwischenfrüchte, Tiere im Rotationsplan. Was klingt wie eine
+		Marketingbroschüre der Regenerativen, ist auf seinem Hof zur trockenen
+		Selbstverständlichkeit geworden. Der Boden ist messbar tiefer
+		durchwurzelt, die Erosion ist quasi verschwunden, der
+		Humusgehalt steigt seit Jahren langsam, aber stetig.
+	</p>
+
+	<blockquote>
+		Wir haben jahrzehntelang behandelt, was unter unseren Füßen lebt, als
+		wäre es Untergrund. Dabei ist es das einzige, worauf wir tatsächlich
+		stehen.
+	</blockquote>
+
+	<h2>Was die Zahlen nicht zeigen</h2>
+	<p>
+		Über regenerative Landwirtschaft wird viel geschrieben, oft im Modus
+		der Heilsbotschaft. Karl ist immun dagegen. „Es ist Arbeit", sagt er,
+		„und sie zahlt sich aus, aber nicht morgen." Was er meint: Sein Boden
+		braucht Geduld. Der erste Effekt — weniger Diesel, weniger Reparaturen
+		— kam nach zwei Jahren. Der wichtigere Effekt — höhere
+		Wasserhaltefähigkeit in trockenen Sommern — kam nach sieben.
+	</p>
+
+	<h2>Was sich daraus lernen lässt</h2>
+	<p>
+		Vielleicht ist es das, was die Felder uns erzählen wollen, wenn wir
+		ihnen länger zuhören als eine Saison: Dass die wirklich
+		wirkungsvollen Veränderungen meistens zu langsam sind, um eine gute
+		Schlagzeile zu machen. Und dass wir Systeme bauen müssen — politisch,
+		ökonomisch, persönlich —, die mit dieser Langsamkeit umgehen können,
+		statt sie zu bestrafen.
+	</p>
+	<p>
+		Als ich gehe, hat Karl längst wieder die Hände in der Erde. Er
+		nickt mir zu, ohne aufzuschauen. „Komm in drei Jahren wieder", sagt
+		er. „Dann sieht das hier anders aus."
+	</p>
+</BlogPost>
